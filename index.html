@@ -3,18 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soporte Técnico Oscar Escobar | Expertos en Computación</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Mantenimiento - OscarTechSupport</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-   <link rel="icon" type="image/png" href="./img/fav icon.png">
-   <style>
+    
+    <link rel="icon" type="image/png" href="./img/fav icon.png">
+    
+    <style>
         :root {
             --primary: #6366f1;
             --secondary: #8b5cf6;
             --accent: #ec4899;
             --dark: #0f172a;
-            --light: #f8fafc;
+            --dark-secondary: #1e293b;
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-bg: #1e293b;
+            --whatsapp-green: #25D366;
         }
         
         * {
@@ -26,845 +37,661 @@
         
         body {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-            color: #e2e8f0;
-            overflow-x: hidden;
+            color: var(--text-secondary);
             min-height: 100vh;
-        }
-        
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-        }
-        
-        .hero-gradient {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
-        }
-        
-        .tech-bg {
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 60%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
-        }
-        
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { 
-                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7),
-                           0 0 0 0 rgba(139, 92, 246, 0.5);
-            }
-            70% { 
-                box-shadow: 0 0 0 20px rgba(99, 102, 241, 0),
-                           0 0 0 40px rgba(139, 92, 246, 0);
-            }
-            100% { 
-                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0),
-                           0 0 0 0 rgba(139, 92, 246, 0);
-            }
-        }
-        
-        .whatsapp-bubble {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 28px;
-            text-decoration: none;
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
-            transition: all 0.3s ease;
-            z-index: 1000;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .whatsapp-bubble:hover {
-            transform: scale(1.15) rotate(5deg);
-            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
-        }
-        
-        .service-card {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            overflow: hidden;
             position: relative;
+            overflow: hidden;
         }
         
-        .service-card::before {
-            content: '';
-            position: absolute;
+        /* ===== FONDO ANIMADO ===== */
+        .background-animation {
+            position: fixed;
             top: 0;
-            left: -100%;
+            left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transition: left 0.5s ease;
+            pointer-events: none;
+            z-index: 0;
         }
         
-        .service-card:hover::before {
-            left: 100%;
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
         }
         
-        .service-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 
-                0 25px 50px rgba(0, 0, 0, 0.3),
-                0 0 0 1px var(--primary);
+        .circle-1 {
+            width: 200px;
+            height: 200px;
+            background: #6366f1;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
         }
         
-        .tech-grid {
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            background: #8b5cf6;
+            top: 40%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+        
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            background: #ec4899;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+        
+        .circle-4 {
+            width: 250px;
+            height: 250px;
+            background: #3b82f6;
+            top: 60%;
+            right: 30%;
+            animation-delay: 15s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .maintenance-container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        /* ===== ICONO ANIMADO ===== */
+        .icon-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            position: relative;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        .icon-main {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
             position: relative;
             overflow: hidden;
         }
         
-        .tech-grid::before {
+        .icon-main::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .gear-icon {
+            position: absolute;
+            font-size: 30px;
+            color: white;
+            animation: spin 4s linear infinite;
+        }
+        
+        .gear-1 {
+            top: -10px;
+            right: -10px;
+        }
+        
+        .gear-2 {
+            bottom: -10px;
+            left: -10px;
+            animation-direction: reverse;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ===== TÍTULO ===== */
+        .maintenance-title {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== DESCRIPCIÓN ===== */
+        .maintenance-description {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== BARRA DE PROGRESO ===== */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 4px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+            border-radius: 20px;
+            height: 20px;
+            width: 0%;
+            animation: progress 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: 
-                linear-gradient(90deg, transparent 48%, rgba(99, 102, 241, 0.1) 50%, transparent 52%),
-                linear-gradient(transparent 48%, rgba(99, 102, 241, 0.1) 50%, transparent 52%);
-            background-size: 50px 50px;
-            pointer-events: none;
-            opacity: 0.3;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShine 2s infinite;
         }
         
-        .glow-text {
-            text-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+        @keyframes progress {
+            0% { width: 0%; }
+            50% { width: 80%; }
+            100% { width: 100%; }
         }
         
-        .hover-lift {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
         
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        .progress-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+            animation: pulse 2s infinite;
         }
         
-        .gradient-border {
-            position: relative;
-            background: linear-gradient(135deg, var(--dark), var(--dark)) padding-box,
-                        linear-gradient(135deg, var(--primary), var(--secondary), var(--accent)) border-box;
-            border: 2px solid transparent;
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* ===== ESTADO ===== */
+        .status-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1.5s both;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
         }
         
-        .typewriter {
-            overflow: hidden;
-            border-right: 3px solid var(--primary);
-            white-space: nowrap;
-            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
-        }
-        
-        @keyframes typing {
-            from { width: 0 }
-            to { width: 100% }
-        }
-        
-        @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: var(--primary) }
-        }
-        
-        .scroll-fade {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease;
-        }
-        
-        .scroll-fade.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .floating-shapes {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        
-        .shape {
-            position: absolute;
+        .status-dot {
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            opacity: 0.1;
-            animation: float-shape 15s infinite linear;
+            animation: blink 1.5s infinite;
         }
         
-        @keyframes float-shape {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(-100vh) rotate(360deg); }
+        .dot-green {
+            background: #10b981;
         }
         
-        .neon-glow {
-            box-shadow: 
-                0 0 5px var(--primary),
-                0 0 10px var(--primary),
-                0 0 15px var(--primary),
-                0 0 20px var(--primary);
-        }
-
-        /* Responsive improvements */
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.3s ease-in-out;
+        .dot-yellow {
+            background: #f59e0b;
+            animation-delay: 0.5s;
         }
         
-        .mobile-menu.active {
-            transform: translateX(0);
+        .dot-red {
+            background: #ef4444;
+            animation-delay: 1s;
         }
         
-        /* Estilos para el formulario corregidos */
-        .form-input {
-            width: 100%;
-            background: rgba(15, 23, 42, 0.7) !important;
-            border: 1px solid rgba(100, 116, 139, 0.5);
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        /* ===== BOTONES ===== */
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 2s both;
+        }
+        
+        .btn {
+            padding: 15px 30px;
             border-radius: 12px;
-            padding: 12px 16px;
-            color: #e2e8f0 !important;
+            text-decoration: none;
+            font-weight: 600;
             font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            border-color: #6366f1;
+            color: #6366f1;
+            transform: translateY(-3px);
+        }
+        
+        /* ===== REDES SOCIALES ===== */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            animation: fadeInUp 1s ease-out 2.5s both;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
             transition: all 0.3s ease;
         }
         
-        .form-input:focus {
-            outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        .social-link:hover {
+            background: #6366f1;
+            color: white;
+            transform: translateY(-5px);
         }
         
-        .form-input::placeholder {
-            color: #94a3b8;
+        /* ===== CONTADOR ===== */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.8s both;
         }
         
-        /* Mejoras de responsividad */
+        .countdown-item {
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 20px;
+            min-width: 60px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        
+        .countdown-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
-            .hero-title {
-                font-size: 3.5rem !important;
+            .maintenance-title {
+                font-size: 36px;
             }
             
-            .service-card {
-                margin-bottom: 1.5rem;
+            .maintenance-description {
+                font-size: 16px;
             }
             
-            .floating-shapes .shape {
-                display: none;
+            .icon-wrapper {
+                width: 100px;
+                height: 100px;
             }
             
-            .hero-section {
-                padding-top: 6rem;
-                padding-bottom: 4rem;
+            .icon-main {
+                font-size: 50px;
+                border-radius: 25px;
             }
             
-            .hero-buttons {
-                flex-direction: column;
-                gap: 1rem;
+            .countdown-number {
+                font-size: 28px;
+                padding: 8px 15px;
+                min-width: 50px;
             }
             
-            .hero-buttons a {
-                width: 100%;
+            .status-indicators {
+                gap: 10px;
             }
             
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-image {
-                order: -1;
-                margin-bottom: 2rem;
-            }
-            
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-        
-        @media (max-width: 640px) {
-            .hero-title {
-                font-size: 2.8rem !important;
-            }
-            
-            .whatsapp-bubble {
-                width: 60px;
-                height: 60px;
-                font-size: 24px;
-                bottom: 20px;
-                right: 20px;
-            }
-            
-            .service-card {
-                padding: 1.5rem;
-            }
-            
-            .section-padding {
-                padding-top: 3rem;
-                padding-bottom: 3rem;
-            }
-            
-            .footer-links {
-                flex-wrap: wrap;
-                gap: 1rem;
+            .status-item {
+                padding: 8px 15px;
+                font-size: 12px;
             }
         }
         
         @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2.2rem !important;
+            .maintenance-title {
+                font-size: 28px;
             }
             
-            .hero-subtitle {
-                font-size: 1.1rem;
+            .maintenance-description {
+                font-size: 14px;
             }
             
-            .section-title {
-                font-size: 2rem;
+            .icon-wrapper {
+                width: 80px;
+                height: 80px;
             }
             
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .icon-main {
+                font-size: 40px;
+                border-radius: 20px;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 24px;
+                padding: 6px 10px;
+                min-width: 40px;
+            }
+            
+            .button-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
             }
             
             .social-links {
-                justify-content: center;
+                gap: 10px;
             }
         }
     </style>
 </head>
-<body class="min-h-screen relative">
-    <!-- Floating Shapes Background -->
-    <div class="floating-shapes">
-        <div class="shape w-20 h-20 bg-indigo-500 top-10 left-10" style="animation-delay: 0s;"></div>
-        <div class="shape w-32 h-32 bg-purple-500 top-20 right-20" style="animation-delay: 5s;"></div>
-        <div class="shape w-16 h-16 bg-pink-500 bottom-20 left-20" style="animation-delay: 10s;"></div>
-        <div class="shape w-24 h-24 bg-blue-500 bottom-10 right-10" style="animation-delay: 15s;"></div>
+<body>
+    <!-- Fondo animado -->
+    <div class="background-animation">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="floating-circle circle-4"></div>
     </div>
 
-    <!-- WhatsApp Bubble -->
-    <a href="https://wa.link/7q8pit" 
-       class="whatsapp-bubble pulse" 
-       target="_blank"
-       aria-label="Contactar por WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Navigation -->
-    <nav class="glass-effect fixed w-full z-50 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0">
-                        <h1 class="text-2xl font-black text-white tracking-tight">
-                            Oscar<span class="hero-gradient bg-clip-text text-transparent">Tech</span>Support
-                        </h1>
-                    </div>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#inicio" class="text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-lift transition-all duration-300 font-medium">
-                        <i class="fas fa-home mr-2"></i>Inicio
-                    </a>
-                    <a href="#servicios" class="text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-lift transition-all duration-300 font-medium">
-                        <i class="fas fa-cogs mr-2"></i>Servicios
-                    </a>
-                    <a href="#sobre-mi" class="text-gray-300 hover:text-white px-4 py-2 rounded-lg hover-lift transition-all duration-300 font-medium">
-                        <i class="fas fa-user mr-2"></i>Sobre Mí
-                    </a>
-                    <a href="#contacto" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 hover-lift">
-                        <i class="fas fa-phone mr-2"></i>Contacto
-                    </a>
-                </div>
-                
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
+    <!-- Contenido principal -->
+    <div class="maintenance-container">
+        <!-- Icono animado -->
+        <div class="icon-wrapper">
+            <div class="icon-main">
+                <i class="fas fa-tools"></i>
+                <span class="gear-icon gear-1"><i class="fas fa-cog"></i></span>
+                <span class="gear-icon gear-2"><i class="fas fa-cog"></i></span>
             </div>
         </div>
-    </nav>
-
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 bg-dark/95 backdrop-blur-lg md:hidden">
-        <div class="flex justify-end p-6">
-            <button id="close-menu" class="text-white text-2xl">
-                <i class="fas fa-times"></i>
-            </button>
+        
+        <!-- Título -->
+        <h1 class="maintenance-title">
+            <span class="gradient-text">Mantenimiento</span> en Progreso
+        </h1>
+        
+        <!-- Descripción -->
+        <p class="maintenance-description">
+            Estamos realizando mejoras importantes en nuestro sitio web para ofrecerte una mejor experiencia. 
+            Volveremos en breve con nuevas funcionalidades y mejor rendimiento.
+            <br><br>
+            ¡Gracias por tu paciencia y comprensión!
+        </p>
+        
+        <!-- Barra de progreso -->
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+            <p class="progress-text">Trabajando en las mejoras...</p>
         </div>
-        <div class="flex flex-col items-center justify-center h-full space-y-10">
-            <a href="#inicio" class="mobile-nav-link text-2xl font-bold text-white hover:text-indigo-400 transition-colors">Inicio</a>
-            <a href="#servicios" class="mobile-nav-link text-2xl font-bold text-white hover:text-indigo-400 transition-colors">Servicios</a>
-            <a href="#sobre-mi" class="mobile-nav-link text-2xl font-bold text-white hover:text-indigo-400 transition-colors">Sobre Mí</a>
-            <a href="#contacto" class="mobile-nav-link text-2xl font-bold text-white hover:text-indigo-400 transition-colors">Contacto</a>
+        
+        <!-- Estado del sistema -->
+        <div class="status-indicators">
+            <div class="status-item">
+                <span class="status-dot dot-green"></span>
+                Servidor Estable
+            </div>
+            <div class="status-item">
+                <span class="status-dot dot-yellow"></span>
+                Actualizando
+            </div>
+            <div class="status-item">
+                <span class="status-dot dot-red"></span>
+        Mantenimiento
+            </div>
+        </div>
+        
+        <!-- Contador regresivo -->
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Segundos</div>
+            </div>
+        </div>
+        
+        <!-- Botones -->
+        <div class="button-container">
+            <a href="https://wa.link/7q8pit" class="btn btn-primary" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Contactar por WhatsApp
+            </a>
+            <a href="mailto:oscarjulianescobarcamano127@gmail.com" class="btn btn-secondary">
+                <i class="fas fa-envelope"></i>
+                Enviar Email
+            </a>
+        </div>
+        
+        <!-- Redes sociales -->
+        <div class="social-links">
+            <a href="https://www.facebook.com/oscarjulian.escobarcamano" class="social-link" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/oscare077?igsh=Y3gzc21nM2Jxcmxh" class="social-link" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+            </a>
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero-section pt-32 pb-28 tech-bg relative overflow-hidden">
-        <div class="absolute inset-0 bg-black/40"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center">
-                <div class="floating mb-8 md:mb-12">
-                    <div class="relative inline-block">
-                        <img src="./img/1.jpg" 
-                             alt="Oscar Julian Escobar Camaño - Especialista en soporte técnico" 
-                             class="w-40 h-40 md:w-56 md:h-56 rounded-full mx-auto border-4 border-indigo-500/50 shadow-2xl neon-glow">
-                        <div class="absolute -inset-4 bg-indigo-500/20 rounded-full blur-xl"></div>
-                    </div>
-                </div>
-                
-                <h1 class="hero-title text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
-                    <span class="hero-gradient bg-clip-text text-transparent">Soporte</span> Técnico
-                    <br>
-                    <span class="typewriter text-3xl md:text-5xl font-bold text-indigo-300 mt-4">de Elite</span>
-                </h1>
-                
-                <p class="hero-subtitle text-lg md:text-2xl text-gray-300 mb-10 max-w-4xl mx-auto leading-relaxed px-4">
-                    Soluciones tecnológicas de vanguardia para transformar tu experiencia digital. 
-                    Expertos en mantenimiento, reparación y optimización de equipos de cómputo.
-                </p>
-                
-                <div class="mb-12 md:mb-16">
-                    <h2 class="text-2xl md:text-3xl font-bold text-indigo-300 mb-2 glow-text">Oscar Julian Escobar Camaño</h2>
-                    <p class="text-gray-400 text-base md:text-lg">Ingeniero en Sistemas & Especialista en Soporte Técnico de Cómputo</p>
-                </div>
-                
-                <div class="hero-buttons flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 px-4">
-                    <a href="#contacto" class="group relative overflow-hidden bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 md:px-10 md:py-4 rounded-xl font-bold text-base md:text-lg transition-all duration-300 hover-lift w-full sm:w-auto text-center">
-                        <span class="relative z-10">🚀 Solicitar Soporte Inmediato</span>
-                        <div class="absolute inset-0 bg-indigo-700 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                    </a>
-                    
-                    <a href="#servicios" class="group glass-effect border border-indigo-600 text-indigo-400 hover:text-white px-8 py-3 md:px-10 md:py-4 rounded-xl font-bold text-base md:text-lg transition-all duration-300 hover-lift w-full sm:w-auto text-center">
-                        <span class="relative z-10">✨ Explorar Servicios</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="servicios" class="section-padding py-16 md:py-24 tech-grid relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 md:mb-20 scroll-fade">
-                <h2 class="section-title text-4xl md:text-5xl font-black text-white mb-6">Servicios Premium</h2>
-                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto px-4">
-                    Soluciones tecnológicas avanzadas diseñadas para superar tus expectativas
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                <!-- Service Cards with enhanced design -->
-                <div class="service-card p-6 md:p-8 scroll-fade">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                        <i class="fas fa-microchip text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">Mantenimiento Elite</h3>
-                    <p class="text-gray-400 mb-4 md:mb-6 text-center text-sm md:text-base">Optimización profesional para máximo rendimiento</p>
-                    <ul class="text-gray-400 space-y-2 md:space-y-3 text-sm md:text-base">
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-indigo-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Limpieza profunda avanzada</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-indigo-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Optimización de sistema</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-indigo-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Actualización premium</li>
-                    </ul>
-                </div>
-
-                <div class="service-card p-6 md:p-8 scroll-fade" style="transition-delay: 0.1s;">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                        <i class="fas fa-tools text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">Reparación Pro</h3>
-                    <p class="text-gray-400 mb-4 md:mb-6 text-center text-sm md:text-base">Diagnóstico preciso y reparación garantizada</p>
-                    <ul class="text-gray-400 space-y-2 md:space-y-3 text-sm md:text-base">
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-purple-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Hardware de alta gama</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-purple-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Reparación especializada</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-purple-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Garantía extendida</li>
-                    </ul>
-                </div>
-
-                <div class="service-card p-6 md:p-8 scroll-fade" style="transition-delay: 0.2s;">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-pink-600 to-red-600 rounded-2xl flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                        <i class="fas fa-shield-alt text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">Seguridad Total</h3>
-                    <p class="text-gray-400 mb-4 md:mb-6 text-center text-sm md:text-base">Protección avanzada contra amenazas</p>
-                    <ul class="text-gray-400 space-y-2 md:space-y-3 text-sm md:text-base">
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-pink-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Antivirus enterprise</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-pink-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Firewall avanzado</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-pink-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Monitoreo 24/7</li>
-                    </ul>
-                </div>
-
-                <div class="service-card p-6 md:p-8 scroll-fade" style="transition-delay: 0.3s;">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                        <i class="fas fa-wifi text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">Redes Avanzadas</h3>
-                    <p class="text-gray-400 mb-4 md:mb-6 text-center text-sm md:text-base">Conectividad de última generación</p>
-                    <ul class="text-gray-400 space-y-2 md:space-y-3 text-sm md:text-base">
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-blue-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> WiFi 6/6E</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-blue-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Mesh networking</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-blue-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Seguridad enterprise</li>
-                    </ul>
-                </div>
-
-                <div class="service-card p-6 md:p-8 scroll-fade" style="transition-delay: 0.4s;">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-green-600 to-emerald-600 rounded-2xl flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                        <i class="fas fa-database text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">Data Recovery Pro</h3>
-                    <p class="text-gray-400 mb-4 md:mb-6 text-center text-sm md:text-base">Recuperación de datos críticos</p>
-                    <ul class="text-gray-400 space-y-2 md:space-y-3 text-sm md:text-base">
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-green-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Recuperación avanzada</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-green-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Backup en cloud</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-green-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> RAID recovery</li>
-                    </ul>
-                </div>
-
-                <div class="service-card p-6 md:p-8 scroll-fade" style="transition-delay: 0.5s;">
-                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-orange-600 to-amber-600 rounded-2xl flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                        <i class="fas fa-desktop text-2xl md:text-3xl text-white"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">Soporte 24/7</h3>
-                    <p class="text-gray-400 mb-4 md:mb-6 text-center text-sm md:text-base">Asistencia inmediata cuando la necesites</p>
-                    <ul class="text-gray-400 space-y-2 md:space-y-3 text-sm md:text-base">
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-orange-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Remote support</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-orange-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Response inmediato</li>
-                        <li class="flex items-center"><div class="w-5 h-5 md:w-6 md:h-6 bg-orange-600 rounded-full flex items-center justify-center mr-2 md:mr-3"><i class="fas fa-check text-xs text-white"></i></div> Soluciones express</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="sobre-mi" class="section-padding py-16 md:py-24 tech-bg relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="about-grid grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
-                <div class="scroll-fade order-2 lg:order-1">
-                    <h2 class="section-title text-4xl md:text-5xl font-black text-white mb-6 md:mb-8">Sobre Mí</h2>
-                    <p class="text-lg md:text-xl text-gray-300 mb-6 md:mb-8 leading-relaxed">
-                        Soy <span class="text-indigo-400 font-bold">Oscar Julian Escobar Camaño</span>, ingeniero en sistemas con más de 8 años de experiencia especializado en soluciones tecnológicas de alto nivel.
-                    </p>
-                    <p class="text-base md:text-lg text-gray-400 mb-10 md:mb-12 leading-relaxed">
-                    Mi metodología fusiona maestría técnica certificada con innovación, creando ecosistemas digitales que evolucionan con tus necesidades.
-                    No solo soluciono problemas técnicos; diseño experiencias tecnológicas premium que potencian tu productividad, seguridad y rendimiento al máximo 
-                    nivel. Tu transformación digital comienza aquí.
-                    </p>
-                    
-                    <div class="stats-grid grid grid-cols-2 gap-6 md:gap-8 mb-10 md:mb-12">
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-black text-indigo-400 mb-2">850+</div>
-                            <div class="text-gray-400 text-sm md:text-base">Equipos Optimizados</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-black text-indigo-400 mb-2">99.8%</div>
-                            <div class="text-gray-400 text-sm md:text-base">Satisfacción Cliente</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-black text-indigo-400 mb-2">500+</div>
-                            <div class="text-gray-400 text-sm md:text-base">Clientes Satisfechos</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-black text-indigo-400 mb-2">24/7</div>
-                            <div class="text-gray-400 text-sm md:text-base">Soporte Disponible</div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                        <a href="#contacto" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover-lift text-center">
-                            Contáctame
-                        </a>
-                        <a href="#servicios" class="glass-effect border border-indigo-600 text-indigo-400 hover:text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover-lift text-center">
-                            Ver Servicios
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="about-image scroll-fade order-1 lg:order-2" style="transition-delay: 0.2s;">
-                    <div class="relative">
-                        <img src="./img/1.jpg" 
-                             alt="Oscar Julian Escobar en laboratorio tecnológico" 
-                             class="rounded-3xl shadow-2xl w-full h-auto gradient-border">
-                        <div class="absolute -inset-2 md:-inset-4 bg-gradient-to-br from-indigo-500/20 to-pink-500/20 rounded-3xl blur-xl"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contacto" class="section-padding py-16 md:py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12 md:mb-20">
-                <h2 class="section-title text-4xl md:text-5xl font-black text-white mb-6">Contacto</h2>
-                <p class="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">
-                    Ponte en contacto para una consulta gratuita y soluciones personalizadas
-                </p>
-            </div>
-            
-            <div class="contact-grid grid md:grid-cols-2 gap-12 md:gap-16">
-                <div class="glass-effect p-8 rounded-3xl">
-                    <h3 class="text-2xl font-bold text-white mb-6">Información de Contacto</h3>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center text-white text-xl mr-4">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-semibold">Ubicación</h4>
-                                <p class="text-gray-400">Sincelejo, Colombia</p>
-                            </div>
-                        </div>
-                        
-                        <div class="flex items-start">
-                            <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center text-white text-xl mr-4">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-semibold">Email</h4>
-                                <p class="text-gray-400">oscarjulianescobarcamano127@gmail.com</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-10">
-                        <h4 class="text-white font-semibold mb-4">Sígueme en redes sociales</h4>
-                        <div class="social-links flex space-x-4">
-                            <a href="https://www.facebook.com/oscarjulian.escobarcamano" class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white hover:bg-indigo-700 transition-colors">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://www.instagram.com/oscare077?igsh=Y3gzc21nM2Jxcmxh" class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white hover:bg-indigo-700 transition-colors">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="#" class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white hover:bg-indigo-700 transition-colors">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="#" class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white hover:bg-indigo-700 transition-colors">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="glass-effect p-8 rounded-3xl">
-                    <h3 class="text-2xl font-bold text-white mb-6">Envíame un Mensaje</h3>
-                    
-                    <form id="contact-form" action="https://formsubmit.co/Oscarescobar2307@outlook.com" method="POST" class="space-y-6">
-                        <div>
-                            <label for="name" class="block text-gray-300 mb-2">Nombre completo</label>
-                            <input type="text" id="name" name="name" class="form-input" placeholder="Tu nombre" required>
-                        </div>
-                        
-                        <div>
-                            <label for="email" class="block text-gray-300 mb-2">Correo electrónico</label>
-                            <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
-                        </div>
-
-                        <div>
-                            <label for="phone" class="block text-gray-300 mb-2">Teléfono</label>
-                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="Tu número de teléfono" required>
-                        </div>
-                        
-                        <div>
-                            <label for="message" class="block text-gray-300 mb-2">Mensaje</label>
-                            <textarea id="message" name="message" rows="5" class="form-input" placeholder="Tu mensaje..." required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 hover-lift">
-                            Enviar Mensaje
-                        </button>
-                        
-                        <!-- Redirección después del envío -->
-                        <input type="hidden" name="_next" value="https://oscare2307.github.io/OscarTechSupport/gracias.html">
-                        <!-- Desactivar CAPTCHA -->
-                        <input type="hidden" name="_captcha" value="false">
-                        <!-- Prevenir template por defecto -->
-                        <input type="hidden" name="_template" value="table">
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <script>
-        // Redirección manual después del envío
-document.getElementById('donation-form').addEventListener('submit', function() {
-    setTimeout(function() {
-        window.location.href = 'https://oscare2307.github.io/OscarTechSupport/'; // Tu redirección local
-    }, 3000); // Espera 3 segundos para que se envíe el formulario
-});
-
- document.getElementById('donation-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    // Mostrar datos que se enviarán
-    const formData = new FormData(this);
-    for (let [key, value] of formData.entries()) {
-        console.log(key + ': ' + value);
-    }
-    
-    // Enviar formulario
-    this.submit();
-});
-
-document.getElementById('donation-form').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    
-    try {
-        const response = await fetch('https://formsubmit.co/ajax/Oscarescobar2307@outlook.com', {
-            method: 'POST',
-            body: formData
-        });
-        
-        const data = await response.json();
-        console.log('Éxito:', data);
-        alert('Mensaje enviado correctamente');
-        
-    } catch (error) {
-        console.error('Error:', error);
-        alert('Error al enviar el mensaje');
-    }
-});
-    </script>
-
-    <!-- Footer -->
-    <footer class="py-12 border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <h3 class="text-2xl font-black text-white mb-2">
-                    Oscar<span class="hero-gradient bg-clip-text text-transparent">Tech</span>Support
-                </h3>
-                <p class="text-gray-400 mb-8">Soluciones tecnológicas de elite para todos tus dispositivos</p>
-                
-                <div class="footer-links flex justify-center space-x-6 mb-8">
-                    <a href="#inicio" class="text-gray-400 hover:text-white transition-colors">Inicio</a>
-                    <a href="#servicios" class="text-gray-400 hover:text-white transition-colors">Servicios</a>
-                    <a href="#sobre-mi" class="text-gray-400 hover:text-white transition-colors">Sobre Mí</a>
-                    <a href="#contacto" class="text-gray-400 hover:text-white transition-colors">Contacto</a>
-                </div>
-                
-                <p class="text-gray-500 text-sm">© 2025 OscarTechSupport. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Script simplificado para el formulario
-        document.addEventListener('DOMContentLoaded', function() {
-            const contactForm = document.getElementById('contact-form');
+        // Contador regresivo
+        function startCountdown() {
+            // Establecer tiempo objetivo (ejemplo: 24 horas desde ahora)
+            const targetTime = new Date().getTime() + (24 * 60 * 60 * 1000);
             
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    // Permitir que el formulario se envíe normalmente
-                    // No necesitamos prevenir el comportamiento por defecto
-                    console.log('Formulario enviado');
-                });
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetTime - now;
+                
+                if (distance < 0) {
+                    // Reiniciar contador si llega a cero
+                    targetTime = new Date().getTime() + (24 * 60 * 60 * 1000);
+                    return;
+                }
+                
+                const hours = Math.floor(distance / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
             }
             
-            // Script para el menú móvil
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const closeMenu = document.getElementById('close-menu');
-            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            // Actualizar cada segundo
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+        
+        // Iniciar contador cuando la página cargue
+        document.addEventListener('DOMContentLoaded', startCountdown);
+        
+        // Efecto de partículas flotantes adicionales
+        function createParticles() {
+            const container = document.querySelector('.background-animation');
             
-            if (mobileMenuButton && mobileMenu && closeMenu) {
-                mobileMenuButton.addEventListener('click', function() {
-                    mobileMenu.classList.add('active');
-                });
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '5px';
+                particle.style.height = '5px';
+                particle.style.background = '#6366f1';
+                particle.style.borderRadius = '50%';
+                particle.style.opacity = '0.3';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `floatParticle ${5 + Math.random() * 10}s linear infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
                 
-                closeMenu.addEventListener('click', function() {
-                    mobileMenu.classList.remove('active');
-                });
-                
-                // Cerrar menú al hacer clic en cualquier enlace
-                mobileNavLinks.forEach(link => {
-                    link.addEventListener('click', function() {
-                        mobileMenu.classList.remove('active');
-                    });
-                });
+                container.appendChild(particle);
             }
-            
-            // Script para animaciones al hacer scroll
-            const scrollElements = document.querySelectorAll('.scroll-fade');
-            
-            const elementInView = (el, dividend = 1) => {
-                const elementTop = el.getBoundingClientRect().top;
-                return (
-                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
-                );
-            };
-            
-            const displayScrollElement = (element) => {
-                element.classList.add('visible');
-            };
-            
-            const hideScrollElement = (element) => {
-                element.classList.remove('visible');
-            };
-            
-            const handleScrollAnimation = () => {
-                scrollElements.forEach((el) => {
-                    if (elementInView(el, 1.25)) {
-                        displayScrollElement(el);
-                    } else {
-                        hideScrollElement(el);
-                    }
-                });
-            };
-            
-            window.addEventListener('scroll', () => {
-                handleScrollAnimation();
-            });
-            
-            // Inicializar animaciones al cargar la página
-            handleScrollAnimation();
-            
-            // Smooth scroll para enlaces internos
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        });
+        }
+        
+        // Agregar keyframes para partículas
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatParticle {
+                0% {
+                    transform: translateY(0) translateX(0);
+                    opacity: 0.3;
+                }
+                50% {
+                    transform: translateY(-100px) translateX(50px);
+                    opacity: 0.6;
+                }
+                100% {
+                    transform: translateY(-200px) translateX(-50px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Crear partículas
+        createParticles();
     </script>
 </body>
 </html>
