@@ -1,697 +1,631 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mantenimiento - OscarTechSupport</title>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <link rel="icon" type="image/png" href="./img/fav icon.png">
-    
-    <style>
-        :root {
-            --primary: #6366f1;
-            --secondary: #8b5cf6;
-            --accent: #ec4899;
-            --dark: #0f172a;
-            --dark-secondary: #1e293b;
-            --text-primary: #ffffff;
-            --text-secondary: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --card-bg: #1e293b;
-            --whatsapp-green: #25D366;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-            color: var(--text-secondary);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        /* ===== FONDO ANIMADO ===== */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        
-        .floating-circle {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.1;
-            animation: float 15s infinite linear;
-        }
-        
-        .circle-1 {
-            width: 200px;
-            height: 200px;
-            background: #6366f1;
-            top: 10%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-        
-        .circle-2 {
-            width: 300px;
-            height: 300px;
-            background: #8b5cf6;
-            top: 40%;
-            right: 15%;
-            animation-delay: 5s;
-        }
-        
-        .circle-3 {
-            width: 150px;
-            height: 150px;
-            background: #ec4899;
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 10s;
-        }
-        
-        .circle-4 {
-            width: 250px;
-            height: 250px;
-            background: #3b82f6;
-            top: 60%;
-            right: 30%;
-            animation-delay: 15s;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-50px) rotate(180deg); }
-            100% { transform: translateY(0) rotate(360deg); }
-        }
-        
-        /* ===== CONTENEDOR PRINCIPAL ===== */
-        .maintenance-container {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 40px 20px;
-            max-width: 600px;
-            width: 100%;
-        }
-        
-        /* ===== ICONO ANIMADO ===== */
-        .icon-wrapper {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 40px;
-            position: relative;
-            animation: bounce 2s ease-in-out infinite;
-        }
-        
-        .icon-main {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 60px;
-            color: white;
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .icon-main::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            animation: shine 3s infinite;
-        }
-        
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        @keyframes shine {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        .gear-icon {
-            position: absolute;
-            font-size: 30px;
-            color: white;
-            animation: spin 4s linear infinite;
-        }
-        
-        .gear-1 {
-            top: -10px;
-            right: -10px;
-        }
-        
-        .gear-2 {
-            bottom: -10px;
-            left: -10px;
-            animation-direction: reverse;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* ===== TÍTULO ===== */
-        .maintenance-title {
-            font-size: 48px;
-            font-weight: 900;
-            color: var(--text-primary);
-            margin-bottom: 20px;
-            animation: fadeInDown 1s ease-out;
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* ===== DESCRIPCIÓN ===== */
-        .maintenance-description {
-            font-size: 18px;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            line-height: 1.6;
-            animation: fadeInUp 1s ease-out 0.5s both;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* ===== BARRA DE PROGRESO ===== */
-        .progress-container {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 4px;
-            margin-bottom: 40px;
-            animation: fadeInUp 1s ease-out 1s both;
-        }
-        
-        .progress-bar {
-            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
-            border-radius: 20px;
-            height: 20px;
-            width: 0%;
-            animation: progress 3s ease-in-out infinite;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .progress-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: progressShine 2s infinite;
-        }
-        
-        @keyframes progress {
-            0% { width: 0%; }
-            50% { width: 80%; }
-            100% { width: 100%; }
-        }
-        
-        @keyframes progressShine {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-        
-        .progress-text {
-            margin-top: 10px;
-            font-size: 14px;
-            color: var(--text-muted);
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-        
-        /* ===== ESTADO ===== */
-        .status-indicators {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease-out 1.5s both;
-        }
-        
-        .status-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-        
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            animation: blink 1.5s infinite;
-        }
-        
-        .dot-green {
-            background: #10b981;
-        }
-        
-        .dot-yellow {
-            background: #f59e0b;
-            animation-delay: 0.5s;
-        }
-        
-        .dot-red {
-            background: #ef4444;
-            animation-delay: 1s;
-        }
-        
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-        
-        /* ===== BOTONES ===== */
-        .button-container {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease-out 2s both;
-        }
-        
-        .btn {
-            padding: 15px 30px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            color: white;
-            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-secondary);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-        }
-        
-        .btn-secondary:hover {
-            border-color: #6366f1;
-            color: #6366f1;
-            transform: translateY(-3px);
-        }
-        
-        /* ===== REDES SOCIALES ===== */
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 40px;
-            animation: fadeInUp 1s ease-out 2.5s both;
-        }
-        
-        .social-link {
-            width: 45px;
-            height: 45px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        
-        .social-link:hover {
-            background: #6366f1;
-            color: white;
-            transform: translateY(-5px);
-        }
-        
-        /* ===== CONTADOR ===== */
-        .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 40px;
-            animation: fadeInUp 1s ease-out 0.8s both;
-        }
-        
-        .countdown-item {
-            text-align: center;
-        }
-        
-        .countdown-number {
-            font-size: 36px;
-            font-weight: 900;
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 10px 20px;
-            min-width: 60px;
-            display: inline-block;
-            margin-bottom: 5px;
-        }
-        
-        .countdown-label {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .maintenance-title {
-                font-size: 36px;
-            }
-            
-            .maintenance-description {
-                font-size: 16px;
-            }
-            
-            .icon-wrapper {
-                width: 100px;
-                height: 100px;
-            }
-            
-            .icon-main {
-                font-size: 50px;
-                border-radius: 25px;
-            }
-            
-            .countdown-number {
-                font-size: 28px;
-                padding: 8px 15px;
-                min-width: 50px;
-            }
-            
-            .status-indicators {
-                gap: 10px;
-            }
-            
-            .status-item {
-                padding: 8px 15px;
-                font-size: 12px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .maintenance-title {
-                font-size: 28px;
-            }
-            
-            .maintenance-description {
-                font-size: 14px;
-            }
-            
-            .icon-wrapper {
-                width: 80px;
-                height: 80px;
-            }
-            
-            .icon-main {
-                font-size: 40px;
-                border-radius: 20px;
-            }
-            
-            .countdown {
-                gap: 10px;
-            }
-            
-            .countdown-number {
-                font-size: 24px;
-                padding: 6px 10px;
-                min-width: 40px;
-            }
-            
-            .button-container {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .social-links {
-                gap: 10px;
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> OscarTechSupport | Soporte Técnico en Cómputo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.0/index.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="icon" type="image/png" href="./img/icono1.png">
+<link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-    <!-- Fondo animado -->
-    <div class="background-animation">
-        <div class="floating-circle circle-1"></div>
-        <div class="floating-circle circle-2"></div>
-        <div class="floating-circle circle-3"></div>
-        <div class="floating-circle circle-4"></div>
-    </div>
 
-    <!-- Contenido principal -->
-    <div class="maintenance-container">
-        <!-- Icono animado -->
-        <div class="icon-wrapper">
-            <div class="icon-main">
-                <i class="fas fa-tools"></i>
-                <span class="gear-icon gear-1"><i class="fas fa-cog"></i></span>
-                <span class="gear-icon gear-2"><i class="fas fa-cog"></i></span>
-            </div>
+<canvas id="particles-canvas"></canvas>
+<div class="tech-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#inicio" class="logo">
+      <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+      <div>
+        <div class="logo-text">OscarTechSupport</div>
+        <div class="logo-sub">SOPORTE TÉCNICO</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contacto" class="btn-primary">Contactar <i class="fas fa-arrow-right"></i></a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Menú"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+    <a href="#servicios"><i class="fas fa-tools"></i> Servicios</a>
+    <a href="#nosotros"><i class="fas fa-users"></i> Nosotros</a>
+    <a href="#proceso"><i class="fas fa-tasks"></i> Proceso</a>
+    <a href="#precios"><i class="fas fa-tag"></i> Precios</a>
+    <a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="#contacto"><i class="fas fa-envelope"></i> Contactar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Servicio 24/7 disponible
         </div>
-        
-        <!-- Título -->
-        <h1 class="maintenance-title">
-            <span class="gradient-text">Mantenimiento</span> en Progreso
-        </h1>
-        
-        <!-- Descripción -->
-        <p class="maintenance-description">
-            Estamos realizando mejoras importantes en nuestro sitio web para ofrecerte una mejor experiencia. 
-            Volveremos en breve con nuevas funcionalidades y mejor rendimiento.
-            <br><br>
-            ¡Gracias por tu paciencia y comprensión!
-        </p>
-        
-        <!-- Barra de progreso -->
-        <div class="progress-container">
-            <div class="progress-bar"></div>
-            <p class="progress-text">Trabajando en las mejoras...</p>
+        <h1>Soporte Técnico <span class="gradient-text">Profesional</span> para tus Equipos</h1>
+        <p>Reparamos, mantenemos y optimizamos tus computadoras, laptops, servidores y redes. Técnicos certificados con más de 10 años de experiencia.</p>
+        <div class="hero-buttons">
+          <a href="#contacto" class="btn-primary"><i class="fas fa-calendar-check"></i> Agendar Servicio</a>
+          <a href="#servicios" class="btn-secondary"><i class="fas fa-play-circle"></i> Ver Servicios</a>
         </div>
-        
-        <!-- Estado del sistema -->
-        <div class="status-indicators">
-            <div class="status-item">
-                <span class="status-dot dot-green"></span>
-                Servidor Estable
-            </div>
-            <div class="status-item">
-                <span class="status-dot dot-yellow"></span>
-                Actualizando
-            </div>
-            <div class="status-item">
-                <span class="status-dot dot-red"></span>
-        Mantenimiento
-            </div>
+        <div class="hero-features">
+          <div><i class="fas fa-check-circle"></i> Garantía 90 días</div>
+          <div><i class="fas fa-check-circle"></i> Diagnóstico gratis</div>
+          <div><i class="fas fa-check-circle"></i> Servicio a domicilio</div>
         </div>
-        
-        <!-- Contador regresivo -->
-        <div class="countdown">
-            <div class="countdown-item">
-                <div class="countdown-number" id="hours">00</div>
-                <div class="countdown-label">Horas</div>
-            </div>
-            <div class="countdown-item">
-                <div class="countdown-number" id="minutes">00</div>
-                <div class="countdown-label">Minutos</div>
-            </div>
-            <div class="countdown-item">
-                <div class="countdown-number" id="seconds">00</div>
-                <div class="countdown-label">Segundos</div>
-            </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-visual-glow"></div>
+        <div class="hero-image-wrap">
+          <img src="./img/banner.png" alt="Técnico reparando computadora" />
         </div>
-        
-        <!-- Botones -->
-        <div class="button-container">
-            <a href="https://wa.link/7q8pit" class="btn btn-primary" target="_blank">
-                <i class="fab fa-whatsapp"></i>
-                Contactar por WhatsApp
-            </a>
-            <a href="mailto:oscarjulianescobarcamano127@gmail.com" class="btn btn-secondary">
-                <i class="fas fa-envelope"></i>
-                Enviar Email
-            </a>
+        <div class="floating-card floating-card-1">
+          <div class="fc-icon green"><i class="fas fa-shield-alt"></i></div>
+          <div>
+            <div class="fc-title">+5,000</div>
+            <div class="fc-sub">Equipos reparados</div>
+          </div>
         </div>
-        
-        <!-- Redes sociales -->
+        <div class="floating-card floating-card-2">
+          <div class="fc-icon blue"><i class="fas fa-star"></i></div>
+          <div>
+            <div class="fc-title">4.9/5</div>
+            <div class="fc-sub">Calificación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">5,000+</div>
+        <div class="stat-label">Clientes satisfechos</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">Soporte disponible</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Tasa de éxito</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="services">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">NUESTROS SERVICIOS</div>
+      <h2 class="section-title">Soluciones <span class="gradient-text">Integrales</span> para tu Equipo</h2>
+      <p class="section-subtitle">Ofrecemos una amplia gama de servicios técnicos para mantener tus equipos funcionando al 100%</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-tools"></i></div>
+        <h3>Reparación de Hardware</h3>
+        <p>Diagnóstico y reparación de tarjetas madre, fuentes de poder, pantallas, teclados y más componentes.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-virus-slash"></i></div>
+        <h3>Eliminación de Virus</h3>
+        <p>Limpieza profunda de malware, spyware, ransomware y optimización del sistema operativo.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-hdd"></i></div>
+        <h3>Recuperación de Datos</h3>
+        <p>Recuperamos información de discos duros dañados, memorias USB, SSD y tarjetas SD.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Redes e Internet</h3>
+        <p>Instalación y configuración de redes LAN, WiFi, routers, switches y cableado estructurado.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-broom"></i></div>
+        <h3>Mantenimiento Preventivo</h3>
+        <p>Limpieza interna, cambio de pasta térmica, actualización de drivers y optimización del rendimiento.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Instalación de Software</h3>
+        <p>Instalación de Windows, Office, antivirus, programas especializados y licencias originales.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-server"></i></div>
+        <h3>Servidores y Backups</h3>
+        <p>Configuración de servidores, sistemas de respaldo automático y soluciones en la nube.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-shield-virus"></i></div>
+        <h3>Seguridad Informática</h3>
+        <p>Auditoría de seguridad, firewall, protección contra ataques y políticas de seguridad.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-truck"></i></div>
+        <h3>Servicio a Domicilio</h3>
+        <p>Atención en tu hogar u oficina. Vamos hasta donde estés con todas las herramientas necesarias.</p>
+        <a href="#contacto" class="service-link">Solicitar <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-visual-glow"></div>
+        <div class="about-image">
+          <img src="./img/Banner2.png" alt="Equipo OscarTechSupport" />
+        </div>
+        <div class="about-badge">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"Excelente servicio y atención muy profesional"</p>
+          <small>— María G.</small>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag">SOBRE NOSOTROS</div>
+        <h2>Más de una década <span class="gradient-text">cuidando tu tecnología</span></h2>
+        <p>OscarTechSupport nos apasiona resolver problemas tecnológicos. ingeniero y técnico certificado comprometido con brindar soluciones rápidas, confiables y al mejor precio.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="af-icon blue"><i class="fas fa-certificate"></i></div>
+            <div class="af-text">
+              <h4>Técnico Certificado</h4>
+              <p>Certificacion Microsoft, Cisco, CompTIA y más.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="af-icon cyan"><i class="fas fa-bolt"></i></div>
+            <div class="af-text">
+              <h4>Respuesta Rápida</h4>
+              <p>Atención en menos de 2 horas.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="af-icon green"><i class="fas fa-hand-holding-usd"></i></div>
+            <div class="af-text">
+              <h4>Precios Justos</h4>
+              <p>Cotización transparente sin costos ocultos.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" class="btn-primary">Conocer más <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="process">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">NUESTRO PROCESO</div>
+      <h2 class="section-title">Cómo <span class="gradient-text">Trabajamos</span></h2>
+      <p class="section-subtitle">Un proceso simple y transparente para resolver tus problemas tecnológicos</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <div class="process-number">01</div>
+        <h3>Contacto</h3>
+        <p>Comunícate con nosotros por WhatsApp, teléfono o formulario web.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-number">02</div>
+        <h3>Diagnóstico</h3>
+        <p>Evaluamos tu equipo de forma gratuita y te damos un presupuesto.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-number">03</div>
+        <h3>Reparación</h3>
+        <p>Realizamos el servicio con repuestos originales y garantía.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-number">04</div>
+        <h3>Entrega</h3>
+        <p>Te entregamos tu equipo funcionando con soporte post-servicio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios" class="pricing">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">PLANES Y PRECIOS</div>
+      <h2 class="section-title">Elige el plan <span class="gradient-text">ideal</span> para ti</h2>
+      <p class="section-subtitle">Planes flexibles para hogares, profesionales y empresas</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="plan-card reveal">
+        <div>
+          <h3 class="plan-title">Básico</h3>
+          <p class="plan-subtitle">Para usuarios individuales</p>
+        </div>
+        <div class="plan-price">
+          <span class="amount">$35.000</span>
+          <span class="period">/servicio</span>
+        </div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check"></i> Diagnóstico completo</li>
+          <li><i class="fas fa-check"></i> Limpieza de virus</li>
+          <li><i class="fas fa-check"></i> Optimización básica</li>
+          <li><i class="fas fa-check"></i> Garantía 30 días</li>
+          <li class="disabled"><i class="fas fa-times"></i> Servicio a domicilio</li>
+          <li class="disabled"><i class="fas fa-times"></i> Soporte 24/7</li>
+        </ul>
+        <a href="#contacto" class="plan-btn">Elegir plan</a>
+      </div>
+      <div class="plan-card popular reveal">
+        <div class="plan-popular-tag">MÁS POPULAR</div>
+        <div>
+          <h3 class="plan-title">Profesional</h3>
+          <p class="plan-subtitle">Para freelancers y PYMES</p>
+        </div>
+        <div class="plan-price">
+          <span class="amount">$59.900</span>
+          <span class="period">/servicio</span>
+        </div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check"></i> Todo del plan Básico</li>
+          <li><i class="fas fa-check"></i> Mantenimiento preventivo</li>
+          <li><i class="fas fa-check"></i> Instalación de software</li>
+          <li><i class="fas fa-check"></i> Servicio a domicilio</li>
+          <li><i class="fas fa-check"></i> Garantía 90 días</li>
+          <li class="disabled"><i class="fas fa-times"></i> Soporte 24/7</li>
+        </ul>
+        <a href="#contacto" class="plan-btn">Elegir plan</a>
+      </div>
+      <div class="plan-card reveal">
+        <div>
+          <h3 class="plan-title">Empresarial</h3>
+          <p class="plan-subtitle">Para empresas y oficinas</p>
+        </div>
+        <div class="plan-price">
+          <span class="amount">$119.900</span>
+          <span class="period">/mes</span>
+        </div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check"></i> Todo del plan Pro</li>
+          <li><i class="fas fa-check"></i> Soporte 24/7 prioritario</li>
+          <li><i class="fas fa-check"></i> Gestión de redes</li>
+          <li><i class="fas fa-check"></i> Backups automáticos</li>
+          <li><i class="fas fa-check"></i> Técnico dedicado</li>
+          <li><i class="fas fa-check"></i> Reportes mensuales</li>
+        </ul>
+        <a href="#contacto" class="plan-btn">Elegir plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">TESTIMONIOS</div>
+      <h2 class="section-title">Lo que dicen <span class="gradient-text">nuestros clientes</span></h2>
+      <p class="section-subtitle">Miles de clientes satisfechos confían en nosotros</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Excelente servicio, repararon mi laptop en menos de 24 horas. El técnico fue muy profesional y el precio muy justo. Totalmente recomendados."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar g1">CM</div>
+          <div>
+            <div class="author-name">Carlos Méndez</div>
+            <div class="author-role">Empresario</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Recuperaron todos los archivos de mi disco duro dañado. Pensé que había perdido todo mi trabajo. ¡Increíble servicio y muy humanos!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar g2">LR</div>
+          <div>
+            <div class="author-name">Laura Ramírez</div>
+            <div class="author-role">Diseñadora</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Contratamos el plan empresarial y ha sido la mejor decisión. Nuestro tiempo de inactividad se redujo al mínimo. Soporte excepcional."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar g3">JT</div>
+          <div>
+            <div class="author-name">Jorge Torres</div>
+            <div class="author-role">Director TI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">PREGUNTAS FRECUENTES</div>
+      <h2 class="section-title">¿Tienes <span class="gradient-text">dudas</span>?</h2>
+      <p class="section-subtitle">Aquí respondemos las preguntas más comunes</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-btn">
+          <span>¿Cuánto tiempo tarda una reparación?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">La mayoría de reparaciones se completan en 24-48 horas. Reparaciones complejas como recuperación de datos pueden tomar de 3 a 7 días dependiendo del caso.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn">
+          <span>¿El diagnóstico tiene costo?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">No, el diagnóstico es completamente gratuito. Te damos un presupuesto detallado antes de realizar cualquier trabajo, sin compromiso.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn">
+          <span>¿Ofrecen garantía en sus servicios?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">Sí, todos nuestros servicios incluyen garantía. El plan Básico tiene 30 días, el Profesional 90 días y el Empresarial incluye soporte continuo.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn">
+          <span>¿Atienden a domicilio?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">Sí, ofrecemos servicio a domicilio en toda la zona metropolitana. Los planes Profesional y Empresarial incluyen este servicio sin costo adicional.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn">
+          <span>¿Qué métodos de pago aceptan?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">Aceptamos efectivo, tarjetas de crédito y débito, transferencias bancarias y pagos digitales. Para empresas ofrecemos facturación y crédito.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn">
+          <span>¿Trabajan con todas las marcas?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">Sí, trabajamos con todas las marcas: HP, Dell, Lenovo, Apple, Asus, Acer, Samsung, y más. Nuestros técnicos están capacitados en múltiples plataformas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-tag">CONTÁCTANOS</div>
+      <h2 class="section-title">¿Listo para <span class="gradient-text">resolver</span> tu problema?</h2>
+      <p class="section-subtitle">Escríbenos y te responderemos en minutos</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Información de Contacto</h3>
+        <ul class="contact-list">
+          <li>
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-label">Teléfono</div>
+              <div class="contact-value">+57 3242389765</div>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">+57 3242389765</div>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">Oscarescobar2307@outlook.com</div>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-label">Dirección</div>
+              <div class="contact-value">Calle 36 # 5B - 25P</div>
+            </div>
+          </li>
+          <li>
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-label">Horario</div>
+              <div class="contact-value">Lun-Sáb: 9:00 - 20:00</div>
+              <div class="contact-label">Emergencias 24/7</div>
+            </div>
+          </li>
+        </ul>
         <div class="social-links">
-            <a href="https://www.facebook.com/oscarjulian.escobarcamano" class="social-link" target="_blank">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="https://www.instagram.com/oscare077?igsh=Y3gzc21nM2Jxcmxh" class="social-link" target="_blank">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="#" class="social-link">
-                <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="#" class="social-link">
-                <i class="fab fa-twitter"></i>
-            </a>
+          <a href="https://www.facebook.com/profile.php?id=61581263172831" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/oscare443" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
-    </div>
+      </div>
 
-    <script>
-        // Contador regresivo
-        function startCountdown() {
-            // Establecer tiempo objetivo (ejemplo: 24 horas desde ahora)
-            const targetTime = new Date().getTime() + (24 * 60 * 60 * 1000);
-            
-            function updateCountdown() {
-                const now = new Date().getTime();
-                const distance = targetTime - now;
-                
-                if (distance < 0) {
-                    // Reiniciar contador si llega a cero
-                    targetTime = new Date().getTime() + (24 * 60 * 60 * 1000);
-                    return;
-                }
-                
-                const hours = Math.floor(distance / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
-            }
-            
-            // Actualizar cada segundo
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        }
-        
-        // Iniciar contador cuando la página cargue
-        document.addEventListener('DOMContentLoaded', startCountdown);
-        
-        // Efecto de partículas flotantes adicionales
-        function createParticles() {
-            const container = document.querySelector('.background-animation');
-            
-            for (let i = 0; i < 20; i++) {
-                const particle = document.createElement('div');
-                particle.style.position = 'absolute';
-                particle.style.width = '5px';
-                particle.style.height = '5px';
-                particle.style.background = '#6366f1';
-                particle.style.borderRadius = '50%';
-                particle.style.opacity = '0.3';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animation = `floatParticle ${5 + Math.random() * 10}s linear infinite`;
-                particle.style.animationDelay = Math.random() * 5 + 's';
-                
-                container.appendChild(particle);
-            }
-        }
-        
-        // Agregar keyframes para partículas
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes floatParticle {
-                0% {
-                    transform: translateY(0) translateX(0);
-                    opacity: 0.3;
-                }
-                50% {
-                    transform: translateY(-100px) translateX(50px);
-                    opacity: 0.6;
-                }
-                100% {
-                    transform: translateY(-200px) translateX(-50px);
-                    opacity: 0;
-                }
-            }
-        `;
-        document.head.appendChild(style);
-        
-        // Crear partículas
-        createParticles();
-    </script>
+      <form action="https://formsubmit.co/Oscarescobar2307@outlook.com" method="POST" id="contactForm">
+  <h3>Envíanos un mensaje</h3>
+
+  <input type="hidden" name="_subject" value="Nuevo mensaje desde OscarTechSupport">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <input type="hidden" name="_next" value="https://oscare2307.github.io/OscarTechSupport/gracias.html">
+  <input type="hidden" name="_replyto" value="email">
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" name="nombre" required placeholder="Tu nombre" />
+    </div>
+    <div class="form-group">
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" required placeholder="55 1234 5678" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" name="email" required placeholder="tu@email.com" />
+  </div>
+  <div class="form-group">
+    <label>Tipo de Servicio</label>
+    <select name="servicio" required>
+      <option value="">Selecciona un servicio</option>
+      <option>Reparación de Hardware</option>
+      <option>Eliminación de Virus</option>
+      <option>Recuperación de Datos</option>
+      <option>Redes e Internet</option>
+      <option>Mantenimiento Preventivo</option>
+      <option>Instalación de Software</option>
+      <option>Servidor / Backup</option>
+      <option>Otro</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Mensaje</label>
+    <textarea name="mensaje" required placeholder="Describe tu problema..."></textarea>
+  </div>
+  <button type="submit" class="form-submit">
+    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+  </button>
+  <div class="form-success" id="formSuccess">
+    <i class="fas fa-check-circle"></i> ¡Mensaje enviado! Te contactaremos pronto.
+  </div>
+</form>
+    </div>
+  </div>
+</section>
+
+<!-- Formspree AJAX SDK -->
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#inicio" class="logo" style="margin-bottom: 1rem; display: inline-flex;">
+          <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+          <div>
+            <div class="logo-text">OscarTechSupport<span class="gradient-text">Pro</span></div>
+            <div class="logo-sub">SOPORTE TÉCNICO</div>
+          </div>
+        </a>
+        <p>Tu aliado tecnológico de confianza. Soluciones integrales en soporte técnico de cómputo con más de 10 años de experiencia.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61581263172831" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/oscare443" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Reparación Hardware</a></li>
+          <li><a href="#servicios">Eliminación de Virus</a></li>
+          <li><a href="#servicios">Recuperación de Datos</a></li>
+          <li><a href="#servicios">Redes e Internet</a></li>
+          <li><a href="#servicios">Mantenimiento</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Recibe tips y promociones exclusivas</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Tu email" />
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 TechFix Pro. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/3242389765?text=Hola,%20necesito%20soporte%20técnico" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="WhatsApp">
+  <span class="whatsapp-tooltip">¿Necesitas ayuda? ¡Escríbenos!</span>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="./Javascript/index.js"></script>
+
 </body>
 </html>
+
